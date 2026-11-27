@@ -1,0 +1,73 @@
+:root {
+  font-family: "Microsoft YaHei", system-ui, sans-serif;
+  color: #193530;
+  background: #f4f6f1;
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header {
+  background: #173f37;
+  color: #fff;
+  padding: 14px max(5vw, calc((100vw - 1100px)/2));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+header strong { font-size: 1.5rem; margin-right: 16px; }
+header span { color: #cee5d4; }
+main { width: min(1100px, 92%); margin: 20px auto 80px; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.25; }
+h2 { margin: 0 0 12px; font-size: 1.2rem; }
+h3 { font-size: 1.02rem; }
+section, article, form, fieldset, label { min-width: 0; }
+article, .panel {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #d4dfd5;
+  border-radius: 8px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 12px; }
+.actions, nav, #account { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+nav { padding: 8px 0; }
+button, input, select, textarea { font: inherit; }
+input, select, textarea {
+  width: 100%;
+  border: 1px solid #81978b;
+  border-radius: 4px;
+  padding: 8px;
+  background: #fff;
+  color: inherit;
+}
+label { display: block; margin: 7px 0; }
+button {
+  background: #236553;
+  color: white;
+  border: 1px solid transparent;
+  padding: 7px 13px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button.secondary { color: #244e40; background: #edf3ec; border-color: #cad8cb; }
+button:disabled { opacity: .55; cursor: wait; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #d88d21; }
+#message:not(:empty) { background: #fff1c6; padding: 10px 16px; border-left: 4px solid #a87715; }
+#message { position: sticky; top: 0; z-index: 1; }
+.meta { color: #50665b; font-size: .92rem; }
+.amount { font-size: 1.3rem; font-weight: 700; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+progress { width: 100%; accent-color: #267157; }
+fieldset { border: 1px solid #ccdacf; border-radius: 5px; margin: 10px 0; }
+.share { display: grid; grid-template-columns: auto 1fr minmax(70px,100px); align-items: center; gap: 8px; }
+.share input[type=checkbox] { width: auto; }
+details { margin: 8px 0; }
+summary { cursor: pointer; }
+@media (max-width: 600px) {
+  main { width: 94%; }
+  article, .panel { padding: 14px; }
+  header { padding: 10px 3%; }
+}
