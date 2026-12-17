@@ -1,0 +1,72 @@
+{
+  "1": {
+    "CWE": "CWE-1120",
+    "name": "too-many-branches (R0912)",
+    "File": "app/server.py",
+    "Line": "21",
+    "At": "def dispatch(db, user, route, data):",
+    "Origin": "original",
+    "Message": "Too many branches (15/12)",
+    "Description": "路由分派函数分支过多、职责集中，属于可维护性缺陷；后续可拆分为按模块注册的分派表。"
+  },
+  "2": {
+    "CWE": "CWE-1120",
+    "name": "too-many-return-statements (R0911)",
+    "File": "app/server.py",
+    "Line": "21",
+    "At": "def dispatch(db, user, route, data):",
+    "Origin": "original",
+    "Message": "Too many return statements (15/6)",
+    "Description": "同一分派函数有 15 个 return，早返回路径多，容易漏掉权限或参数校验。"
+  },
+  "3": {
+    "CWE": "CWE-684",
+    "name": "inconsistent-return-statements (R1710)",
+    "File": "app/books.py",
+    "Line": "182",
+    "At": "def change_category(db, user, book, data):",
+    "Origin": "original",
+    "Message": "Either all return statements in a function should return an expression, or none of them should.",
+    "Description": "action=add 时返回 {\"id\": identifier}，delete/enable/disable 分支隐式返回 None，HTTP 接口返回结构不一致。"
+  },
+  "4": {
+    "CWE": "CWE-401",
+    "name": "consider-using-with (R1732)",
+    "File": "app/reports.py",
+    "Line": "155",
+    "At": "handle = open(path, \"w\", encoding=\"utf-8\")",
+    "Origin": "injected",
+    "Message": "Consider using 'with' for resource-allocating operations",
+    "Description": "文件句柄打开后未关闭，函数返回前没有 close/with，属于 Python 中与 Memory Leak 对应的资源泄漏（CWE-401）。"
+  },
+  "5": {
+    "CWE": "CWE-95",
+    "name": "eval-used (W0123)",
+    "File": "app/core.py",
+    "Line": "177",
+    "At": "return eval(expression)",
+    "Origin": "injected",
+    "Message": "Use of eval",
+    "Description": "对表达式直接 eval，存在任意代码执行风险。"
+  },
+  "6": {
+    "CWE": "CWE-665",
+    "name": "dangerous-default-value (W0102)",
+    "File": "app/core.py",
+    "Line": "180",
+    "At": "def merge_filters(filters, extra=[]):",
+    "Origin": "injected",
+    "Message": "Dangerous default value [] as argument",
+    "Description": "可变对象作为默认参数，多次调用会共享同一个列表，造成跨请求状态污染。"
+  },
+  "7": {
+    "CWE": "CWE-703",
+    "name": "bare-except (W0702)",
+    "File": "app/maintenance.py",
+    "Line": "74",
+    "At": "except:",
+    "Origin": "injected",
+    "Message": "No exception type(s) specified",
+    "Description": "裸 except 捕获包括 KeyboardInterrupt/SystemExit 在内的所有异常并忽略，掩盖真实错误。"
+  }
+}

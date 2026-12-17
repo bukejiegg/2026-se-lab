@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\17359\lab4-venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\17359\OneDrive\Desktop\软工实验\实验4_251220053_孙浩原\project
+plugins: hypothesis-6.177.0, platformdirs-4.15.1, cov-7.1.0
+collecting ... collected 2 items
+
+tests/test_integration.py::IntegrationCase::test_full_workflow_across_nine_modules PASSED [ 50%]
+tests/test_integration.py::IntegrationCase::test_http_validation_and_regressions PASSED [100%]
+
+============================== 2 passed in 2.32s ==============================

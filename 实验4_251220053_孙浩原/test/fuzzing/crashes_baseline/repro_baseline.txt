@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "C:\Users\17359\OneDrive\Desktop\软工实验\实验4_251220053_孙浩原\test\fuzzing\repro.py", line 151, in main
+    result = server.dispatch(
+        db, {"id": actor, "email": "fuzz@lab.cn"}, route, payload
+    )
+  File "C:\Users\17359\OneDrive\Desktop\软工实验\实验3_251220053_孙浩原\code\app\server.py", line 74, in dispatch
+    return handlers[route](db, actor, book, data)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\17359\OneDrive\Desktop\软工实验\实验3_251220053_孙浩原\code\app\reports.py", line 45, in search
+    total = db.execute(
+            ~~~~~~~~~~^
+        f"SELECT COUNT(*) FROM entries e WHERE {predicate}", args
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).fetchone()[0]
+    ^
+sqlite3.ProgrammingError: Error binding parameter 4: type 'list' is not supported
+project = C:\Users\17359\OneDrive\Desktop\软工实验\实验3_251220053_孙浩原\code
+artifact = crash-8d0f195c7931fe083b8104b7b45542fb5b49e6ab (94 bytes)
+decoded: route=search actor=1 payload={'ook': 1, 'entt': '101', 'state': ['approved'], 'payer': 2, 'category': 1, 'submitstatE': '2a', 'book': 1}
+CRASH: ProgrammingError: Error binding parameter 4: type 'list' is not supported

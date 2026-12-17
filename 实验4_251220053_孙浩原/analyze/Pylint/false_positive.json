@@ -1,0 +1,52 @@
+{
+  "1": {
+    "CWE": "N/A",
+    "name": "import-error (E0401)",
+    "File": "app/maintenance.py",
+    "Line": "27",
+    "At": "import fcntl",
+    "Origin": "original",
+    "Message": "Unable to import 'fcntl'",
+    "Reason": "误报。fcntl 只在非 Windows 的 else 分支导入，本机在 Windows 上运行 Pylint，故报无法导入；在 Linux 上 fcntl 是标准库。属于平台条件导入导致的静态分析盲区。"
+  },
+  "2": {
+    "CWE": "N/A",
+    "name": "invalid-name (C0103)",
+    "File": "app/server.py",
+    "Line": "102",
+    "At": "def do_GET(self):",
+    "Origin": "original",
+    "Message": "Method name \"do_GET\" doesn't conform to snake_case naming style",
+    "Reason": "误报。do_GET/do_POST 是标准库 http.server.BaseHTTPRequestHandler 约定的方法名，不能改为 snake_case。"
+  },
+  "3": {
+    "CWE": "N/A",
+    "name": "missing-function-docstring (C0116)",
+    "File": "app/core.py",
+    "Line": "23",
+    "At": "def now():",
+    "Origin": "original",
+    "Message": "Missing function or method docstring",
+    "Reason": "误报（风格约定差异）。原始扫描 88 条报告中有 74 条是 C0116；本项目约定只在模块级写 docstring，函数名和参数含义已足够自解释，不强制每个函数写文档字符串。"
+  },
+  "4": {
+    "CWE": "N/A",
+    "name": "import-outside-toplevel (C0415)",
+    "File": "app/maintenance.py",
+    "Line": "19",
+    "At": "import msvcrt",
+    "Origin": "original",
+    "Message": "Import outside toplevel (msvcrt)",
+    "Reason": "误报。按 os.name 在函数内条件导入平台相关的 msvcrt/fcntl 是跨平台文件锁的标准写法；放到模块顶层会在另一平台上导入失败。"
+  },
+  "5": {
+    "CWE": "N/A",
+    "name": "too-many-arguments (R0913)",
+    "File": "app/core.py",
+    "Line": "147",
+    "At": "def audit(db, book, user, action, previous=None, current=None, entry=None):",
+    "Origin": "original",
+    "Message": "Too many arguments (7/5)",
+    "Reason": "误报/可接受设计。audit 是统一的审计写入接口，previous/current/entry 都是可选字段，拆成配置对象反而增加调用复杂度。"
+  }
+}

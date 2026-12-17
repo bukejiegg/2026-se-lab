@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\17359\lab4-venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\17359\OneDrive\Desktop\软工实验\实验4_251220053_孙浩原\project
+plugins: hypothesis-6.177.0, platformdirs-4.15.1, cov-7.1.0
+collecting ... collected 17 items
+
+tests/test_unit_entries.py::EntriesCase::test_01_get_missing_entry_is_404 PASSED [  5%]
+tests/test_unit_entries.py::EntriesCase::test_02_allocation_rejects_bad_share_list 
+tests/test_unit_entries.py::EntriesCase::test_02_allocation_rejects_bad_share_list PASSED [ 11%]
+tests/test_unit_entries.py::EntriesCase::test_03_allocation_rejects_unknown_mode PASSED [ 17%]
+tests/test_unit_entries.py::EntriesCase::test_04_allocation_rejects_malformed_item PASSED [ 23%]
+tests/test_unit_entries.py::EntriesCase::test_05_custom_shares_must_sum_to_amount PASSED [ 29%]
+tests/test_unit_entries.py::EntriesCase::test_06_fields_rejects_invalid_kind PASSED [ 35%]
+tests/test_unit_entries.py::EntriesCase::test_07_create_state_depends_on_role_and_submit_flag PASSED [ 41%]
+tests/test_unit_entries.py::EntriesCase::test_08_source_entry_must_exist_and_be_void PASSED [ 47%]
+tests/test_unit_entries.py::EntriesCase::test_09_edit_rules_and_version_check PASSED [ 52%]
+tests/test_unit_entries.py::EntriesCase::test_10_create_replay_and_conflicting_payload PASSED [ 58%]
+tests/test_unit_entries.py::EntriesCase::test_11_whitespace_idempotency_key_is_normalized PASSED [ 64%]
+tests/test_unit_entries.py::EntriesCase::test_12_transition_rejects_unknown_and_unhashable_action 
+tests/test_unit_entries.py::EntriesCase::test_12_transition_rejects_unknown_and_unhashable_action PASSED [ 70%]
+tests/test_unit_entries.py::EntriesCase::test_13_transition_permission_guards 
+tests/test_unit_entries.py::EntriesCase::test_13_transition_permission_guards PASSED [ 76%]
+tests/test_unit_entries.py::EntriesCase::test_14_transition_state_and_reason_guards PASSED [ 82%]
+tests/test_unit_entries.py::EntriesCase::test_15_transition_replay_returns_previous_result PASSED [ 88%]
+tests/test_unit_entries.py::EntriesCase::test_16_submit_checks_category_and_member_activity PASSED [ 94%]
+tests/test_unit_entries.py::EntriesCase::test_17_delete_draft_removes_entry PASSED [100%]
+
+=================== 17 passed, 16 subtests passed in 0.77s ====================

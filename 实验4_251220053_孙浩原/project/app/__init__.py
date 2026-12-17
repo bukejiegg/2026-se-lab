@@ -1,0 +1,1 @@
+"""Shared Ledger course project."""

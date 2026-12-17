@@ -1,0 +1,46 @@
+{
+  "1": {
+    "CWE": "CWE-89",
+    "name": "hardcoded_sql_expressions (B608)",
+    "File": "app/reports.py",
+    "Line": "162",
+    "At": "sql = f\"SELECT id,note FROM entries WHERE book={book} AND note LIKE '%{keyword}%'\"",
+    "Origin": "injected",
+    "Severity": "MEDIUM",
+    "Confidence": "LOW",
+    "Description": "keyword 未经参数化直接拼入 SQL 字符串，构成 SQL 注入。"
+  },
+  "2": {
+    "CWE": "CWE-78",
+    "name": "blacklist (B307, eval)",
+    "File": "app/core.py",
+    "Line": "177",
+    "At": "return eval(expression)",
+    "Origin": "injected",
+    "Severity": "MEDIUM",
+    "Confidence": "HIGH",
+    "Description": "对输入字符串调用 eval，可执行任意 Python 代码（Bandit 归类到 CWE-78）。"
+  },
+  "3": {
+    "CWE": "CWE-259",
+    "name": "hardcoded_password_string (B105)",
+    "File": "app/accounts.py",
+    "Line": "11",
+    "At": "DEFAULT_ADMIN_PASSWORD = \"admin123456\"",
+    "Origin": "injected",
+    "Severity": "LOW",
+    "Confidence": "MEDIUM",
+    "Description": "硬编码默认管理员口令，违反 CWE-798/CWE-259。"
+  },
+  "4": {
+    "CWE": "CWE-703",
+    "name": "try_except_pass (B110)",
+    "File": "app/maintenance.py",
+    "Line": "74",
+    "At": "except:\\n        pass",
+    "Origin": "injected",
+    "Severity": "LOW",
+    "Confidence": "HIGH",
+    "Description": "裸 except 后直接 pass，吞掉所有异常，隐藏资源清理失败。"
+  }
+}

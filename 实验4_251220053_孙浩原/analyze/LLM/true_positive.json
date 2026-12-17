@@ -1,0 +1,127 @@
+{
+  "1": {
+    "CWE": "CWE-20",
+    "name": "idempotencyKeyNormalizationMismatch",
+    "File": "app/entries.py",
+    "Line": "104",
+    "At": "(book, user, data[\"key\"], encode(data), encode(result)),",
+    "Origin": "original",
+    "Description": "replay() 用 label() 去掉首尾空格后的 key 查询 requests 表，remember() 却写入原始 data[\"key\"]。携带带空格操作键的请求重试时查不到历史结果，再次写入同一 key 触发 UNIQUE 约束 IntegrityError，HTTP 返回 500，幂等性失效。",
+    "Reproduction": "连续两次调用 entries.create，data.key=\" sp \"、其余内容相同：第二次抛出 sqlite3.IntegrityError: UNIQUE constraint failed: requests.book, requests.user, requests.key。",
+    "Verdict": "True Positive（修复：remember 使用与 replay 相同的归一化 key）"
+  },
+  "2": {
+    "CWE": "CWE-20",
+    "name": "unhashableActionCauses500",
+    "File": "app/entries.py",
+    "Line": "188",
+    "At": "if action not in transitions:",
+    "Origin": "original",
+    "Description": "data[\"action\"] 未做类型检查就作为字典键查询 transitions。JSON 传入数组或对象时 action 不可哈希，抛 TypeError，接口返回 500。",
+    "Reproduction": "POST /api/transition，payload 中 \"action\": []（或 {}），触发 TypeError: unhashable type: 'list'。",
+    "Verdict": "True Positive（修复：先校验 action 必须是允许字符串再查表）"
+  },
+  "3": {
+    "CWE": "CWE-20",
+    "name": "unvalidatedStateFilterCrashesQuery",
+    "File": "app/reports.py",
+    "Line": "40",
+    "At": "if data.get(\"state\"):",
+    "Origin": "original",
+    "Description": "search 的 state 过滤参数只判断真值就作为 SQLite 参数绑定。JSON 传入非空数组/对象时 sqlite3 抛 ProgrammingError，接口返回 500。",
+    "Reproduction": "POST /api/search，{\"book\":1,\"state\":[\"approved\"]}，触发 ProgrammingError: Error binding parameter 2: type 'list' is not supported。",
+    "Verdict": "True Positive（修复：校验 state 必须是五个合法状态字符串之一）"
+  },
+  "4": {
+    "CWE": "CWE-20",
+    "name": "unvalidatedInviteDigestCrashesQuery",
+    "File": "app/books.py",
+    "Line": "79",
+    "At": "\"UPDATE invites SET revoked=1 WHERE book=? AND digest=? AND revoked=0\",",
+    "Origin": "original",
+    "Description": "revoke 直接把 data.get(\"digest\") 绑定到 SQL 参数，未校验为字符串。JSON 传入数组/对象时 sqlite3 抛 ProgrammingError，接口返回 500。",
+    "Reproduction": "POST /api/revoke，{\"book\":1,\"digest\":[]}，触发 sqlite3.ProgrammingError。",
+    "Verdict": "True Positive（修复：revoke 用 label() 校验 digest 为文本）"
+  },
+  "5": {
+    "CWE": "CWE-667",
+    "name": "settlementLockLeakedOnBaseException",
+    "File": "app/settlement.py",
+    "Line": "131",
+    "At": "except Exception:",
+    "Origin": "original",
+    "Description": "settle() 先写 books.job 作为结算锁，计算阶段只捕获 Exception 来释放锁。KeyboardInterrupt/SystemExit 等 BaseException 会跳过解锁路径，job 永久残留，之后所有写操作与结算持续返回 409。",
+    "Reproduction": "mock settlement.suggestions 抛出 KeyboardInterrupt 后调用 settle：books.job 仍为原 key；随后再次 settle 返回 Problem 409。",
+    "Verdict": "True Positive（修复：except BaseException 释放锁后重新抛出）"
+  },
+  "6": {
+    "CWE": "CWE-401",
+    "name": "unclosedFileHandleResourceLeak",
+    "File": "app/reports.py",
+    "Line": "155",
+    "At": "handle = open(path, \"w\", encoding=\"utf-8\")",
+    "Origin": "injected",
+    "Description": "注入缺陷（对应 Memory Leak 类型）：export_notes 打开文件后未 close，也未使用 with，异常或多次调用时文件句柄持续泄漏。",
+    "Verdict": "True Positive（LLM 识别出；Pylint R1732 也检出，Bandit 未检出）"
+  },
+  "7": {
+    "CWE": "CWE-89",
+    "name": "sqlInjectionViaFString",
+    "File": "app/reports.py",
+    "Line": "162",
+    "At": "sql = f\"SELECT id,note FROM entries WHERE book={book} AND note LIKE '%{keyword}%'\"",
+    "Origin": "injected",
+    "Description": "注入缺陷：keyword 直接格式化进 SQL，传入 \"' OR 1=1 --\" 即可绕过过滤/读取全表。",
+    "Verdict": "True Positive（LLM 识别出；Bandit B608 也检出，Pylint 未检出）"
+  },
+  "8": {
+    "CWE": "CWE-476",
+    "name": "nullPointerDereference",
+    "File": "app/entries.py",
+    "Line": "219",
+    "At": "return {\"state\": row[\"state\"], \"amount\": row[\"amount\"]}",
+    "Origin": "injected",
+    "Description": "注入缺陷（对应 NULL Pointer Dereference 类型）：fetchone() 在记录不存在时返回 None，随后 row[\"state\"] 抛 TypeError。",
+    "Verdict": "True Positive（LLM 识别出；Pylint 和 Bandit 均未检出）"
+  },
+  "9": {
+    "CWE": "CWE-259",
+    "name": "hardcodedAdminPassword",
+    "File": "app/accounts.py",
+    "Line": "11",
+    "At": "DEFAULT_ADMIN_PASSWORD = \"admin123456\"",
+    "Origin": "injected",
+    "Description": "注入缺陷：源码中硬编码默认管理员口令，所有部署共享同一弱口令。",
+    "Verdict": "True Positive（LLM 识别出；Bandit B105 也检出，Pylint 未检出）"
+  },
+  "10": {
+    "CWE": "CWE-95",
+    "name": "codeInjectionViaEval",
+    "File": "app/core.py",
+    "Line": "177",
+    "At": "return eval(expression)",
+    "Origin": "injected",
+    "Description": "注入缺陷：对不可信输入直接 eval，可执行任意 Python 表达式/代码。",
+    "Verdict": "True Positive（LLM 识别出；Pylint W0123 与 Bandit B307 均检出）"
+  },
+  "11": {
+    "CWE": "CWE-665",
+    "name": "mutableDefaultArgument",
+    "File": "app/core.py",
+    "Line": "180",
+    "At": "def merge_filters(filters, extra=[]):",
+    "Origin": "injected",
+    "Description": "注入缺陷：可变默认参数 extra=[] 被多次调用共享，会累积上一次请求的数据。",
+    "Verdict": "True Positive（LLM 识别出；Pylint W0102 检出，Bandit 未检出）"
+  },
+  "12": {
+    "CWE": "CWE-703",
+    "name": "bareExceptSwallowsErrors",
+    "File": "app/maintenance.py",
+    "Line": "74",
+    "At": "except:",
+    "Origin": "injected",
+    "Description": "注入缺陷：裸 except 后 pass，连 KeyboardInterrupt 都吞掉，且掩盖删除失败。",
+    "Verdict": "True Positive（LLM 识别出；Pylint W0702 与 Bandit B110 均检出）"
+  }
+}

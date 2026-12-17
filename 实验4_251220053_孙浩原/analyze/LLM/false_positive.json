@@ -1,0 +1,29 @@
+{
+  "1": {
+    "CWE": "CWE-89",
+    "name": "dynamicSqlConstructionInSearch",
+    "File": "app/reports.py",
+    "Line": "46",
+    "At": "total = db.execute(f\"SELECT COUNT(*) FROM entries e WHERE {predicate}\", args).fetchone()[0]",
+    "Origin": "original",
+    "Reason": "模型初筛怀疑 f-string 拼接 SQL 存在注入。人工核对：predicate 只由代码里固定的 clause 常量（e.book=?、e.day>=?、e.state=? 等）用 AND 拼成，任何用户输入都通过 args 与 ? 绑定；无法注入。判定为误报。"
+  },
+  "2": {
+    "CWE": "CWE-208",
+    "name": "loginTimingUserEnumeration",
+    "File": "app/accounts.py",
+    "Line": "57",
+    "At": "candidate = password_hash(password, row[\"salt\"] if row else bytes(16))",
+    "Origin": "original",
+    "Reason": "模型初筛怀疑“账号不存在时跳过哈希”造成用户枚举时序侧信道。人工核对：无论 row 是否存在都执行一次 pbkdf2（不存在时用 16 字节零盐），并用 hmac.compare_digest 比较；两种失败统一返回“登录失败”。判定为误报。"
+  },
+  "3": {
+    "CWE": "CWE-284",
+    "name": "inviteCapacityBypassInJoin",
+    "File": "app/books.py",
+    "Line": "108",
+    "At": "invite = inspect_invite(db, data, check_capacity=False)",
+    "Origin": "original",
+    "Reason": "模型初筛认为 join 调用 inspect_invite 时关闭名额检查，可能让第 11 人加入。人工核对：join 随后先判断“已是有效成员就直接返回”，再显式检查 if invite[\"used\"] >= 10 并拒绝；原有测试也验证了第 11 位新用户被拒绝、已加入者重试不增加计数。判定为误报（这是实验三已修过的顺序问题）。"
+  }
+}

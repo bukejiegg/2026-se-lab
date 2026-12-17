@@ -1,0 +1,49 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\17359\lab4-venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\17359\OneDrive\Desktop\软工实验\实验4_251220053_孙浩原\project
+plugins: hypothesis-6.177.0, platformdirs-4.15.1, cov-7.1.0
+collecting ... collected 35 items
+
+tests/test_integration.py::IntegrationCase::test_full_workflow_across_nine_modules PASSED [  2%]
+tests/test_integration.py::IntegrationCase::test_http_validation_and_regressions PASSED [  5%]
+tests/test_ledger.py::LedgerCase::test_credentials_and_expiry PASSED     [  8%]
+tests/test_ledger.py::LedgerCase::test_failed_settlement_unlocks PASSED  [ 11%]
+tests/test_ledger.py::LedgerCase::test_idempotency_and_lock PASSED       [ 14%]
+tests/test_ledger.py::LedgerCase::test_income_and_custom_shares PASSED   [ 17%]
+tests/test_ledger.py::LedgerCase::test_incremental_snapshots_with_late_entry_and_reversal PASSED [ 20%]
+tests/test_ledger.py::LedgerCase::test_invitation_limits_and_revocation PASSED [ 22%]
+tests/test_ledger.py::LedgerCase::test_member_scope_and_exit PASSED      [ 25%]
+tests/test_ledger.py::LedgerCase::test_money_and_allocations 
+tests/test_ledger.py::LedgerCase::test_money_and_allocations PASSED      [ 28%]
+tests/test_ledger.py::LedgerCase::test_ownership_archive_cleanup_and_backup PASSED [ 31%]
+tests/test_ledger.py::LedgerCase::test_query_budget_and_category_history PASSED [ 34%]
+tests/test_ledger.py::LedgerCase::test_racing_review_and_withdraw PASSED [ 37%]
+tests/test_ledger.py::LedgerCase::test_review_cycle_and_draft_delete PASSED [ 40%]
+tests/test_ledger.py::LedgerCase::test_support_requires_consent_and_logs_each_read PASSED [ 42%]
+tests/test_unit_entries.py::EntriesCase::test_01_get_missing_entry_is_404 PASSED [ 45%]
+tests/test_unit_entries.py::EntriesCase::test_02_allocation_rejects_bad_share_list 
+tests/test_unit_entries.py::EntriesCase::test_02_allocation_rejects_bad_share_list PASSED [ 48%]
+tests/test_unit_entries.py::EntriesCase::test_03_allocation_rejects_unknown_mode PASSED [ 51%]
+tests/test_unit_entries.py::EntriesCase::test_04_allocation_rejects_malformed_item PASSED [ 54%]
+tests/test_unit_entries.py::EntriesCase::test_05_custom_shares_must_sum_to_amount PASSED [ 57%]
+tests/test_unit_entries.py::EntriesCase::test_06_fields_rejects_invalid_kind PASSED [ 60%]
+tests/test_unit_entries.py::EntriesCase::test_07_create_state_depends_on_role_and_submit_flag PASSED [ 62%]
+tests/test_unit_entries.py::EntriesCase::test_08_source_entry_must_exist_and_be_void PASSED [ 65%]
+tests/test_unit_entries.py::EntriesCase::test_09_edit_rules_and_version_check PASSED [ 68%]
+tests/test_unit_entries.py::EntriesCase::test_10_create_replay_and_conflicting_payload PASSED [ 71%]
+tests/test_unit_entries.py::EntriesCase::test_11_whitespace_idempotency_key_is_normalized PASSED [ 74%]
+tests/test_unit_entries.py::EntriesCase::test_12_transition_rejects_unknown_and_unhashable_action 
+tests/test_unit_entries.py::EntriesCase::test_12_transition_rejects_unknown_and_unhashable_action PASSED [ 77%]
+tests/test_unit_entries.py::EntriesCase::test_13_transition_permission_guards 
+tests/test_unit_entries.py::EntriesCase::test_13_transition_permission_guards PASSED [ 80%]
+tests/test_unit_entries.py::EntriesCase::test_14_transition_state_and_reason_guards PASSED [ 82%]
+tests/test_unit_entries.py::EntriesCase::test_15_transition_replay_returns_previous_result PASSED [ 85%]
+tests/test_unit_entries.py::EntriesCase::test_16_submit_checks_category_and_member_activity PASSED [ 88%]
+tests/test_unit_entries.py::EntriesCase::test_17_delete_draft_removes_entry PASSED [ 91%]
+tests/test_unit_settlement.py::SettlementCase::test_lock_is_released_after_keyboard_interrupt PASSED [ 94%]
+tests/test_unit_settlement.py::SettlementCase::test_lock_is_released_after_normal_failure PASSED [ 97%]
+tests/test_unit_settlement.py::SettlementCase::test_non_owner_cannot_settle PASSED [100%]
+
+=================== 35 passed, 22 subtests passed in 4.87s ====================

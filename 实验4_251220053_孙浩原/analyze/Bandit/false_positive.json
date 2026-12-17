@@ -1,0 +1,57 @@
+{
+  "1": {
+    "CWE": "CWE-78",
+    "name": "blacklist (B404, subprocess import)",
+    "File": "build.py",
+    "Line": "7",
+    "At": "import subprocess",
+    "Origin": "original",
+    "Severity": "LOW",
+    "Confidence": "HIGH",
+    "Reason": "误报。build.py 是本地构建/测试脚本，仅以固定参数列表调用 sys.executable 执行 compileall、unittest 与 zipapp --help，不接收外部或网络输入，也不参与运行时服务。"
+  },
+  "2": {
+    "CWE": "CWE-78",
+    "name": "subprocess_without_shell_equals_true (B603)",
+    "File": "build.py",
+    "Line": "65",
+    "At": "subprocess.run([sys.executable, \"-m\", \"compileall\", \"-q\", \"app\"], cwd=ROOT, check=True)",
+    "Origin": "original",
+    "Severity": "LOW",
+    "Confidence": "HIGH",
+    "Reason": "误报。命令参数为常量列表，未使用 shell=True，无用户可控输入。"
+  },
+  "3": {
+    "CWE": "CWE-78",
+    "name": "subprocess_without_shell_equals_true (B603)",
+    "File": "build.py",
+    "Line": "68",
+    "At": "subprocess.run([sys.executable, \"-m\", \"unittest\", \"discover\", \"-s\", \"tests\", \"-v\"], cwd=ROOT, check=True)",
+    "Origin": "original",
+    "Severity": "LOW",
+    "Confidence": "HIGH",
+    "Reason": "误报。同上：固定参数列表运行项目自带的单元测试，无不可信输入。"
+  },
+  "4": {
+    "CWE": "CWE-89",
+    "name": "hardcoded_sql_expressions (B608)",
+    "File": "app/reports.py",
+    "Line": "46",
+    "At": "total = db.execute(f\"SELECT COUNT(*) FROM entries e WHERE {predicate}\", args).fetchone()[0]",
+    "Origin": "original",
+    "Severity": "MEDIUM",
+    "Confidence": "MEDIUM",
+    "Reason": "误报。predicate 只由代码内固定的片段（如 e.book=?、e.day>=?）用 AND 拼接，所有来自请求的值都放进 args 并用 ? 绑定；f-string 内不包含用户数据。"
+  },
+  "5": {
+    "CWE": "CWE-89",
+    "name": "hardcoded_sql_expressions (B608)",
+    "File": "app/reports.py",
+    "Line": "143",
+    "At": "f\"\"\"SELECT a.*,u.email FROM audit a JOIN users u ON u.id=a.actor\\n LEFT JOIN entries e ON e.id=a.entry WHERE {clause}\\n ORDER BY a.id DESC LIMIT ? OFFSET ?\"\"\"",
+    "Origin": "original",
+    "Severity": "MEDIUM",
+    "Confidence": "LOW",
+    "Reason": "误报。clause 同样是固定字符串按角色拼接，actor/分页值均通过参数绑定（注意：原始扫描合计 7 条，本文件按要求选取 5 条评估，另有 build.py:88 与 app/reports.py:50 为同类型误报）。"
+  }
+}

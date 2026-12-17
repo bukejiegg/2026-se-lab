@@ -1,0 +1,1 @@
+{"book": 1, "entry": 1, "version": 1, "key": "seed-fuzz-edit", "kind": "expense", "amount": "10.01", "payer": 2, "category": 1, "day": "2026-11-01", "shares": [{"user": 1}, {"user": 2}], "mode": "equal", "submit": true}
